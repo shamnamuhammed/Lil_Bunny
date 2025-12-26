@@ -191,8 +191,11 @@ function Product() {
                     >
                         <option value="All">All Categories</option>
                         <option value="Clothes">Clothes</option>
+                        <option value="Toys">Toys</option>
                         <option value="Carrier">Carrier</option>
-                        <option value="Essential">Essentials</option>
+                        <option value="Essential">Diapers</option>
+                        <option value="Feeding">Feeding</option>
+                        <option value="Bath & Care">Bath & Care</option>
                     </select>
                 </div>
 

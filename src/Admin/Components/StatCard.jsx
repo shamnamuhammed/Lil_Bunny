@@ -1,29 +1,18 @@
  import React from 'react'
 
-// function StatCard() {
-//   return (
-//     <div
-//     onClick={onClick}
-//     className="bg-white p-6 rounded-xl shadow hover:scale-105 transition cursor-pointer">
-//         <h4 className="text-gray-500">{title}</h4>
-//         <h2 className="text-3xl font-bold">{value}</h2>
-//     <p className={growth > 0 ? "text-green-500" : "text-red-500"}>
-//         {growth}%</p>    
-//     </div>
-//   )
-// }
-
-// export default StatCard
-export default function StatCard({ title, value, icon, growth, onClick }) {
+export default function StatCard({ 
+  title, value, icon, growth, onClick,className = "",
+ }) {
   return (
     <div
       onClick={onClick}
-      className="
+      className={`
         bg-white p-6 rounded-xl shadow
         cursor-pointer
         transition-all duration-300
         hover:scale-105 hover:shadow-xl
-      "
+        ${className}
+      `}
     >
       <div className="flex items-center justify-between">
         <div>

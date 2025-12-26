@@ -21,7 +21,7 @@ export const AdminProtectedRoute=({children})=>{
 
     if(loading) return <div>Loading.....</div>
     if(!admin || !admin.isAdmin) {
-        return <Navigate to="/admin/login" replace/>
+        return <Navigate to="login" replace/>
     }
     return children
 }

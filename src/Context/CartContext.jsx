@@ -104,7 +104,7 @@ function CartProvider({ children }) {
         if (!user?.id) return
 
         const updatedCart = cart.filter(
-            (item => item.cartid || item.id) !== id
+            (item) => item.cartid || item.id !== id
     )
         const updatedUser = { ...user, cart: updatedCart }
 

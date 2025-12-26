@@ -34,7 +34,7 @@ function Whishlist() {
                     </div>
 
                     <h1 className="text-4xl md:text-5xl font-bold text-rose-900 mb-3">
-                        🐰 Lil_Bunny Wishlist
+                         Lil_Bunny Wishlist
                     </h1>
                     
                     <div className="inline-flex items-center gap-2 bg-white/50 px-4 py-2 rounded-full mb-4">

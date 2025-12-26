@@ -1,210 +1,130 @@
 {
   "user": [
     {
-      "id": "3022",
-      "name": "shamna",
-      "email": "12345678thanha@gmail.com",
-      "password": "Aa12345678",
+      "id": "1",
+      "name": "Admin",
+      "email": "admin123@gmail.com",
+      "password": "12345678Aa",
       "isBlock": false,
-      "role": "user",
-      "cart": [],
-      "orders": [],
-      "wishlist": []
+      "role": "admin",
+      "isAdmin": true
     },
     {
       "id": "2753",
       "name": "manu",
       "email": "manu@gmail.com",
-      "password": "manu123A",
+      "password": "manumanu123A",
       "isBlock": false,
       "role": "user",
-      "cart": [
-        {
-          "id": "2",
-          "name": " Clothes",
-          "image": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcRrKtZ4JHkmfAnlF_zP6z-Rx-W0Y45QXVWuLGWNIojhkVP-l6jN",
-          "old_price": 799,
-          "rating": 4,
-          "new_price": 599,
-          "in_stock": "4",
-          "cartid": "2-1765371179307",
-          "quantity": 1
-        },
-        {
-          "id": "3",
-          "name": " Code set",
-          "image": "https://www.momshome.in/cdn/shop/files/2_2195cc3b-c8e2-451a-9630-074377a48931.jpg?v=1762511313",
-          "old_price": 1500,
-          "rating": 4.8,
-          "new_price": 1300,
-          "in_stock": "4",
-          "cartid": "3-1765371975184",
-          "quantity": 1
-        },
-        {
-          "id": "10",
-          "name": "Hanging Crochet ",
-          "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTvDoAegAwusv7TRyEE5jJY_by0bkk2ViSQcA&s",
-          "old_price": 550,
-          "new_price": 450,
-          "description": "Soft cotton products",
-          "rating": 4,
-          "in_stock": "4",
-          "cartid": "10-1765372274449",
-          "quantity": 1
-        },
-        {
-          "id": "7",
-          "name": " Romber",
-          "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTrCAFdbHuaDf8SL5BChT0ongXg2vEA1WgO7rAQvdw-kJmbl1QA",
-          "old_price": 899,
-          "new_price": 799,
-          "description": "Soft cotton products",
-          "rating": 4.5,
-          "in_stock": "4",
-          "cartid": "7-1765376080166",
-          "quantity": 1
-        },
-        {
-          "id": "1",
-          "name": " Romper",
-          "image": "https://cdn.fcglcdn.com/brainbees/images/products/438x531/20784560a.webp",
-          "old_price": 999,
-          "new_price": 899,
-          "description": "Soft cotton products",
-          "rating": 4.2,
-          "in_stock": "4",
-          "cartid": "1-1765376715323",
-          "quantity": 1
-        },
-        {
-          "id": "6",
-          "name": " Gear ",
-          "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT_gYEo1rBwJRT6IAYtmVVOYiF2F3kMNVMM5A&s",
-          "old_price": 7000,
-          "new_price": 5999,
-          "description": "Soft Comfort gear",
-          "rating": 4.6,
-          "in_stock": "4",
-          "cartid": "6-1765436524014",
-          "quantity": 3
-        },
-        {
-          "id": "9",
-          "name": " T-shirt",
-          "image": "https://image.hm.com/assets/hm/1a/ac/1aacce6e7db8376c51ce6ae14ea70cdbddd45c0b.jpg?imwidth=1260",
-          "old_price": 499,
-          "new_price": 399,
-          "description": "Soft cotton products",
-          "rating": 4.7,
-          "in_stock": "4",
-          "cartid": "9-1765447387492",
-          "quantity": 1
-        },
-        {
-          "id": "5",
-          "name": " Diapper",
-          "image": "https://bornbabies.com/cdn/shop/files/1_710afa7a-3f4f-43ab-b98b-3941b6441ecb.jpg?v=1719832383",
-          "old_price": 399,
-          "new_price": 299,
-          "description": "Soft cotton products",
-          "rating": 4.2,
-          "in_stock": "4",
-          "cartid": "5-1765461668789",
-          "quantity": 1
-        }
-      ],
-      "orders": [],
-      "wishlist": []
-    },
-    {
-      "id": "cbfc",
-      "name": "ala",
-      "email": "ala123@gmail.com",
-      "password": "123456Aa",
-      "isBlock": false,
-      "role": "user",
+      "isAdmin": false,
       "cart": [],
-      "orders": [],
-      "wishlist": []
-    },
-    {
-      "id": "2112",
-      "name": "Manam",
-      "email": "manam@gmail.com",
-      "password": "098765aA",
-      "isBlock": false,
-      "role": "user",
-      "cart": [
+      "orders": [
         {
-          "id": "1",
-          "name": " Romper",
-          "image": "https://cdn.fcglcdn.com/brainbees/images/products/438x531/20784560a.webp",
-          "old_price": 999,
-          "new_price": 899,
-          "description": "Soft cotton products",
-          "rating": 4.2,
-          "in_stock": "4",
-          "cartid": "1-1765517420163",
-          "quantity": 1
-        },
-        {
-          "id": "2",
-          "name": " Clothes",
-          "image": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcRrKtZ4JHkmfAnlF_zP6z-Rx-W0Y45QXVWuLGWNIojhkVP-l6jN",
-          "old_price": 799,
-          "rating": 4,
-          "new_price": 599,
-          "in_stock": "4",
-          "cartid": "2-1765544753692",
-          "quantity": 1
-        },
-        {
-          "id": "3",
-          "name": " Code set",
-          "image": "https://www.momshome.in/cdn/shop/files/2_2195cc3b-c8e2-451a-9630-074377a48931.jpg?v=1762511313",
-          "old_price": 1500,
-          "rating": 4.8,
-          "new_price": 1300,
-          "in_stock": "4",
-          "cartid": "3-1765548515075",
-          "quantity": 1
-        },
-        {
-          "id": "9",
-          "name": " T-shirt",
-          "image": "https://image.hm.com/assets/hm/1a/ac/1aacce6e7db8376c51ce6ae14ea70cdbddd45c0b.jpg?imwidth=1260",
-          "old_price": 499,
-          "new_price": 399,
-          "description": "Soft cotton products",
-          "rating": 4.7,
-          "in_stock": "4",
-          "cartid": "9-1765595004750",
-          "quantity": 1
+          "id": 1766392149809,
+          "items": [
+            {
+              "id": "2",
+              "name": " Clothes",
+              "image": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcRrKtZ4JHkmfAnlF_zP6z-Rx-W0Y45QXVWuLGWNIojhkVP-l6jN",
+              "old_price": 799,
+              "rating": 4,
+              "new_price": 599,
+              "in_stock": "4",
+              "cartid": "2-1765371179307",
+              "quantity": 1
+            },
+            {
+              "id": "3",
+              "name": " Code set",
+              "image": "https://www.momshome.in/cdn/shop/files/2_2195cc3b-c8e2-451a-9630-074377a48931.jpg?v=1762511313",
+              "old_price": 1500,
+              "rating": 4.8,
+              "new_price": 1300,
+              "in_stock": "4",
+              "cartid": "3-1765371975184",
+              "quantity": 1
+            },
+            {
+              "id": "10",
+              "name": "Hanging Crochet ",
+              "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTvDoAegAwusv7TRyEE5jJY_by0bkk2ViSQcA&s",
+              "old_price": 550,
+              "new_price": 450,
+              "description": "Soft cotton products",
+              "rating": 4,
+              "in_stock": "4",
+              "cartid": "10-1765372274449",
+              "quantity": 1
+            },
+            {
+              "id": "7",
+              "name": " Romber",
+              "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTrCAFdbHuaDf8SL5BChT0ongXg2vEA1WgO7rAQvdw-kJmbl1QA",
+              "old_price": 899,
+              "new_price": 799,
+              "description": "Soft cotton products",
+              "rating": 4.5,
+              "in_stock": "4",
+              "cartid": "7-1765376080166",
+              "quantity": 1
+            },
+            {
+              "id": "1",
+              "name": " Romper",
+              "image": "https://cdn.fcglcdn.com/brainbees/images/products/438x531/20784560a.webp",
+              "old_price": 999,
+              "new_price": 899,
+              "description": "Soft cotton products",
+              "rating": 4.2,
+              "in_stock": "4",
+              "cartid": "1-1765376715323",
+              "quantity": 1
+            },
+            {
+              "id": "6",
+              "name": " Gear ",
+              "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT_gYEo1rBwJRT6IAYtmVVOYiF2F3kMNVMM5A&s",
+              "old_price": 7000,
+              "new_price": 5999,
+              "description": "Soft Comfort gear",
+              "rating": 4.6,
+              "in_stock": "4",
+              "cartid": "6-1765436524014",
+              "quantity": 3
+            },
+            {
+              "id": "9",
+              "name": " T-shirt",
+              "image": "https://image.hm.com/assets/hm/1a/ac/1aacce6e7db8376c51ce6ae14ea70cdbddd45c0b.jpg?imwidth=1260",
+              "old_price": 499,
+              "new_price": 399,
+              "description": "Soft cotton products",
+              "rating": 4.7,
+              "in_stock": "4",
+              "cartid": "9-1765447387492",
+              "quantity": 1
+            },
+            {
+              "id": "5",
+              "name": " Diapper",
+              "image": "https://bornbabies.com/cdn/shop/files/1_710afa7a-3f4f-43ab-b98b-3941b6441ecb.jpg?v=1719832383",
+              "old_price": 399,
+              "new_price": 299,
+              "description": "Soft cotton products",
+              "rating": 4.2,
+              "in_stock": "4",
+              "cartid": "5-1765461668789",
+              "quantity": 1
+            }
+          ],
+          "address": "dfg",
+          "paymentMethod": "Online",
+          "total": 22742,
+          "status": "delivered",
+          "date": "2025-12-22T08:29:09.809Z"
         }
       ],
-      "orders": [],
-      "wishlist": [
-        {
-          "id": "2",
-          "name": " Clothes",
-          "image": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcRrKtZ4JHkmfAnlF_zP6z-Rx-W0Y45QXVWuLGWNIojhkVP-l6jN",
-          "old_price": 799,
-          "rating": 4,
-          "new_price": 599,
-          "in_stock": "4"
-        },
-        {
-          "id": "1",
-          "name": " Romper",
-          "image": "https://cdn.fcglcdn.com/brainbees/images/products/438x531/20784560a.webp",
-          "old_price": 999,
-          "new_price": 899,
-          "description": "Soft cotton products",
-          "rating": 4.2,
-          "in_stock": "4"
-        }
-      ]
+      "wishlist": []
     },
     {
       "id": "0465",
@@ -213,6 +133,7 @@
       "password": "123456Aa",
       "isBlock": false,
       "role": "user",
+      "isAdmin": false,
       "cart": [
         {
           "id": "7",
@@ -273,7 +194,7 @@
           "address": "aazxcvb",
           "paymentMethod": "COD",
           "total": 1498,
-          "status": "placed",
+          "status": "delivered",
           "date": "2025-12-15T08:17:45.150Z"
         },
         {
@@ -296,7 +217,7 @@
           "address": "sdfgb",
           "paymentMethod": "COD",
           "total": 1797,
-          "status": "placed",
+          "status": "cancelled",
           "date": "2025-12-15T08:22:34.019Z"
         },
         {
@@ -319,7 +240,7 @@
           "address": "dfg",
           "paymentMethod": "Online",
           "total": 299,
-          "status": "placed",
+          "status": "delivered",
           "date": "2025-12-15T09:27:29.142Z"
         },
         {
@@ -355,7 +276,7 @@
           "address": "sdfg",
           "paymentMethod": "COD",
           "total": 3397,
-          "status": "placed",
+          "status": "shipped",
           "date": "2025-12-15T10:55:01.836Z"
         }
       ],
@@ -376,26 +297,16 @@
   ],
   "product": [
     {
-      "id": "1",
-      "name": " Romper",
-      "image": "https://cdn.fcglcdn.com/brainbees/images/products/438x531/20784560a.webp",
-      "old_price": 999,
-      "new_price": 899,
-      "description": "Soft cotton products",
-      "rating": 2.2,
-      "in_stock": "4",
-      "category": "Clothes"
-    },
-    {
       "id": "2",
       "name": " Romber",
       "image": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcRrKtZ4JHkmfAnlF_zP6z-Rx-W0Y45QXVWuLGWNIojhkVP-l6jN",
       "old_price": 799,
       "rating": 3,
       "new_price": 599,
-      "in_stock": "4",
+      "in_stock": "8",
       "category": "Clothes",
-      "description": "Soft cotton products"
+      "description": "Soft cotton products",
+      "isActive": true
     },
     {
       "id": "3",
@@ -405,8 +316,9 @@
       "rating": 4.8,
       "description": "Soft cotton products",
       "new_price": 1300,
-      "in_stock": "4",
-      "category": "Clothes"
+      "in_stock": "16",
+      "category": "Clothes",
+      "isActive": true
     },
     {
       "id": "4",
@@ -415,20 +327,22 @@
       "old_price": 899,
       "new_price": 699,
       "description": "Soft cotton products",
-      "rating": 4.6,
-      "in_stock": "4",
-      "category": "Clothes"
+      "rating": 3,
+      "in_stock": "12",
+      "category": "Clothes",
+      "isActive": true
     },
     {
       "id": "5",
-      "name": " Diapper",
+      "name": " Diaper",
       "image": "https://bornbabies.com/cdn/shop/files/1_710afa7a-3f4f-43ab-b98b-3941b6441ecb.jpg?v=1719832383",
       "old_price": 399,
       "new_price": 299,
       "description": "Soft cotton products",
       "rating": 4.2,
-      "in_stock": "4",
-      "category": "Essential"
+      "in_stock": "24",
+      "category": "Diapers",
+      "isActive": true
     },
     {
       "id": "6",
@@ -438,8 +352,9 @@
       "new_price": 5999,
       "description": "Soft Comfort gear",
       "rating": 4.6,
-      "in_stock": "4",
-      "category": "Carrier"
+      "in_stock": "10",
+      "category": "Carrier",
+      "isActive": true
     },
     {
       "id": "7",
@@ -449,8 +364,12 @@
       "new_price": 799,
       "description": "Soft cotton products",
       "rating": 4.5,
-      "in_stock": "4",
-      "category": "Clothes"
+      "in_stock": "19",
+      "category": "Clothes",
+      "isActive": true,
+      "price": "798",
+      "discount": "10",
+      "stock": "11"
     },
     {
       "id": "8",
@@ -460,8 +379,9 @@
       "new_price": 1399,
       "description": " Baby comfort carrier",
       "rating": 4,
-      "in_stock": "4",
-      "category": "Carrier"
+      "in_stock": "15",
+      "category": "Carrier",
+      "isActive": true
     },
     {
       "id": "9",
@@ -471,8 +391,41 @@
       "new_price": 399,
       "description": "Soft cotton products",
       "rating": 4.7,
-      "in_stock": "4",
-      "category": "Clothes"
+      "in_stock": "11",
+      "category": "Clothes",
+      "isActive": false
+    },
+    {
+      "id": "92a9",
+      "name": "Romber",
+      "new_price": "899",
+      "discount": "",
+      "in_stock": "23",
+      "category": "Clothes",
+      "ageGroup": "0-6 months",
+      "image": "https://i5.walmartimages.com/asr/db3d3c75-01a7-4151-8561-70ecb8c251eb.5a84450ec772907331cf7ca1bf7e732a.jpeg",
+      "description": "\"soft Cotton products\"",
+      "isActive": true,
+      "createdAt": "2025-12-22T07:59:51.130Z"
+    },
+    {
+      "id": "b841",
+      "name": "asdf",
+      "new_price": "23",
+      "discount": "0123",
+      "stock": "",
+      "category": "Carrier",
+      "ageGroup": "0-6 months",
+      "image": "xcvb",
+      "description": "dscfgvb",
+      "isActive": true,
+      "in_stock": "5",
+      "createdAt": "2025-12-26T05:48:33.396Z"
+    }
+  ],
+  "orders": [
+    {
+      "id": "5afc"
     }
   ]
 }

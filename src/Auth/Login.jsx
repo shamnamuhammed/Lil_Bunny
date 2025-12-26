@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router-dom';
 // import { api } from '../Service/api';
 import { AuthContext } from '../Context/AuthContext';
 import api from '../Service/api';
+import { toast } from 'react-toastify';
 
 const Login = () => {
   const [email, setEmail] = useState('');
@@ -23,24 +24,32 @@ const navigate=useNavigate()
             (u)=>u.email===email && u.password===password
         )
         if(!foundUser){
-            alert("Invalid email or password")
-            return
-        } 
-        alert("Login Successful")
-
-        await loginUser(foundUser);   // ✅ VERY IMPORTANT
-    navigate("/");
-
-        
-        localStorage.setItem("user",JSON.stringify(foundUser))
-
-        navigate("/")
-    }catch(error){
-        alert("Login failed .Check server.")
-        console.error(error)
+           toast.error("Invalid email or password")
+           return
+          }
+            
+         
+        if (foundUser.isBlock && !foundUser.isAdmin) {
+      alert("Your account is blocked");
+      return;
     }
-    // console.log('Logging in with:', { email, password, rememberMe });
-  };
+  //  Admin Login
+       
+  if(foundUser.isAdmin){
+    loginAdmin(foundUser)
+    navigate("/admin/dashboard",{replace:true})
+    return
+  }
+
+  // Normal user
+
+  await loginUser(foundUser)
+  navigate("/",{replace:true})
+}catch(error){
+  console.error(error)
+  toast.error("Login Failed")
+}} 
+
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-linear-to-b from-rose-50 to-white p-4">

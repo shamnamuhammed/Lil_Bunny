@@ -1,7 +1,10 @@
-import React, { createContext, useContext, useEffect, useState } from 'react'
+import React, { createContext,  useEffect, useState } from 'react'
 // import { api } from '../Service/api'
 import { toast } from 'react-toastify'
 import api from '../Service/api'
+import ConfirmModal from '../Admin/Components/ConfirmModal'
+import { useNavigate } from "react-router-dom";
+
 export const AuthContext = createContext()
 
 function AuthProvider({ children }) {
@@ -9,7 +12,7 @@ function AuthProvider({ children }) {
     const [admin, setAdmin] = useState(null)
     const [loading, setLoading] = useState(true)
 
-
+const navigate = useNavigate();
 
     const [modalConfig, setModalConfig] = useState({
         show: false,
@@ -19,17 +22,16 @@ function AuthProvider({ children }) {
         confirmText: "confirm",
         type: "default"
     })
+// AuthContext.js - Add proper admin login
+const loginAdmin = (adminData) => {
+  setAdmin(adminData);
+  localStorage.setItem("admin", JSON.stringify(adminData));
+  // Clear regular user state if exists
+  setUser(null);
+  localStorage.removeItem("user");
+};
 
-
-    useEffect(() => {
-        const savedUser = localStorage.getItem("user");
-        if (savedUser) {
-            setUser(JSON.parse(savedUser));
-        }
-        setLoading(false);
-    }, []);
-
-
+    
 
     //------------------- Modal Control--------------------
     // const openModal = (config) => setModalConfig((prev) => ({ ...prev, ...config, show: true }))
@@ -46,52 +48,46 @@ function AuthProvider({ children }) {
 
             if (storedAdmin) setAdmin(JSON.parse(storedAdmin))
 
-            if (storedUser) {
-                const parsedUser = JSON.parse(storedUser)
-                if (parsedUser.isBlocked) {
-                    handleForcedLogout()
-                    toast.error("Your account has been blocked by Admin.")
-                } else {
-                    setUser(parsedUser)
-                }
-            }
+            if (storedUser) setUser(JSON.parse(storedUser))
+            } catch (err){
 
-        } catch (err) {
-            console.error("Error loading user/admin from localStorage:", err)
-        } finally {
-            setLoading(false)
-        }
-    }, [])
+            console.log("Failed to load." ,err)
+
+            }finally{
+                setLoading(false)
+            }},[])
+        
+           
 
     // -------------------------------Auto-check if user is Blocked---------------------
 
     useEffect(() => {
-        if (!user) return
+        if (!user|| user.isAdmin) return
 
         const checkBlockStatus = async () => {
             try {
                 const { data: latestUser } = await api.get(`/user/${user.id}`)
                 if (latestUser.isBlock) {
-                    handleForcedLogout()
-                    toast.error("Your account has been blocked. Please contact support.")
-
+                 toast.error("Your account has been blocked. Please contact support.")
+                   handleLogout()
                 }
             } catch (err) {
                 console.error("Error checking block status:", err)
             }
         }
         checkBlockStatus()
-        const interval = setInterval(checkBlockStatus, 1000)
+        const interval = setInterval(checkBlockStatus, 10000)
         return () => clearInterval(interval)
 
     }, [user])
 
     // ----------------------------Forced Logout-----------------
-    const handleForcedLogout = () => {
-        localStorage.removeItem("user")
-        setUser(null)
-        window.location.href = "/login"
-    }
+    // const handleForcedLogout = () => {
+    //     localStorage.removeItem("user")
+    //     setUser(null)
+    //     // window.location.href = "/login"
+    //     navigate("/login");
+    // }
 
     // -----------------------LocalStorage sync-----------------
     useEffect(() => {
@@ -122,22 +118,20 @@ function AuthProvider({ children }) {
         }
     }
 
-    const loginAdmin = (admindata) => {
-        setAdmin(admindata)
-        localStorage.setItem("admin", JSON.stringify(admindata))
-    }
+   
 
     // -------------------Logout------------------
 
 
 
-    const HandleLogout = async () => {
+    const handleLogout = async () => {
         localStorage.removeItem("user");
         localStorage.removeItem("admin");
         setUser(null);
         setAdmin(null);
         closeModal();
-        window.location.href = "/";
+        toast.success("Logged out successfully");
+         navigate("/");
     };
 
 
@@ -230,12 +224,11 @@ function AuthProvider({ children }) {
                 admin,
                 loading,
                 loginUser,
-                logout: HandleLogout,
+                logout: handleLogout,
                 confirmDelete,
                 confirmAdd,
                 placeOrder,
                 setUser,
-                // updateUserOrders,
                 modalConfig,
                 openModal,
                 closeModal,
@@ -246,15 +239,15 @@ function AuthProvider({ children }) {
             {children}
 
             {/* ---------------------Modal---------------------- */}
-            {/* <ConfirmModal
+            <ConfirmModal
                 show={modalConfig.show}
                 onClose={closeModal}
                 onConfirm={modalConfig.onConfirm}
                 title={modalConfig.title}
                 message={modalConfig.message}
                 confirmText={modalConfig.confirmText}
-                type={modalConfig.type}
-            /> */}
+                type={modalConfig.type}></ConfirmModal>
+            
 
 
         </AuthContext.Provider>

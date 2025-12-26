@@ -5,7 +5,7 @@ import api from "../../../Service/api";
 
 const initialState = {
   name: "",
-  price: "",
+  new_price: "",
   discount: 0,
   stock: "",
   category: "",
@@ -17,13 +17,12 @@ const initialState = {
 
 function ProductForm() {
   const navigate = useNavigate();
-  const { id } = useParams(); // for edit
+  const { id } = useParams();
   const isEdit = Boolean(id);
 
   const [product, setProduct] = useState(initialState);
   const [loading, setLoading] = useState(false);
 
-  // ------------------ Fetch Product (Edit) ------------------
   useEffect(() => {
     if (isEdit) fetchProduct();
   }, [id]);
@@ -33,35 +32,28 @@ function ProductForm() {
       setLoading(true);
       const res = await api.get(`/product/${id}`);
       setProduct(res.data);
-    } catch (error) {
+    } catch {
       toast.error("Failed to load product");
     } finally {
       setLoading(false);
     }
   };
 
-  // ------------------ Handle Change ------------------
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
-
-    setProduct({
-      ...product,
-      [name]: type === "checkbox" ? checked : value,
-    });
+    setProduct({ ...product, [name]: type === "checkbox" ? checked : value });
   };
 
-  // ------------------ Submit ------------------
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (!product.name || !product.price || !product.category) {
+    if (!product.name || !product.new_price || !product.category) {
       toast.warning("Please fill required fields");
       return;
     }
 
     try {
       setLoading(true);
-
       if (isEdit) {
         await api.put(`/product/${id}`, product);
         toast.success("Product updated successfully");
@@ -72,24 +64,25 @@ function ProductForm() {
         });
         toast.success("Product added successfully");
       }
-
       navigate("/admin/products");
-    } catch (error) {
+    } catch {
       toast.error("Failed to save product");
     } finally {
       setLoading(false);
     }
   };
 
-  // ------------------ UI ------------------
   return (
-    <div className="max-w-5xl mx-auto bg-white p-8 rounded-xl shadow border">
-      <h1 className="text-2xl font-bold text-gray-800 mb-6">
+    <div className="w-full bg-white p-4 sm:p-6 md:p-8
+    ">
+      <h1 className="text-xl sm:text-2xl font-bold text-gray-800 mb-6">
         {isEdit ? "Edit Product" : "Add New Product"}
       </h1>
 
-      <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-6">
-
+      <form
+        onSubmit={handleSubmit}
+        className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6 "
+      >
         {/* Product Name */}
         <div>
           <label className="label">Product Name *</label>
@@ -98,7 +91,8 @@ function ProductForm() {
             name="name"
             value={product.name}
             onChange={handleChange}
-            className="input"
+            className="input border border-gray-300
+"
             placeholder="Baby Soft Toy"
           />
         </div>
@@ -110,11 +104,12 @@ function ProductForm() {
             name="category"
             value={product.category}
             onChange={handleChange}
-            className="input"
+            className="input border border-gray-300"
           >
-            <option value="">Select Category</option>
+            <option value="All">Select Category</option>
             <option value="Toys">Toys</option>
-            <option value="Clothing">Clothing</option>
+            <option value="Carrier">Carrier</option>
+            <option value="Clothes">Clothes</option>
             <option value="Feeding">Feeding</option>
             <option value="Bath & Care">Bath & Care</option>
             <option value="Diapers">Diapers</option>
@@ -128,7 +123,7 @@ function ProductForm() {
             name="ageGroup"
             value={product.ageGroup}
             onChange={handleChange}
-            className="input"
+            className="input border border-gray-300"
           >
             <option value="">Select Age</option>
             <option value="0-6 months">0-6 months</option>
@@ -143,10 +138,10 @@ function ProductForm() {
           <label className="label">Price (₹) *</label>
           <input
             type="number"
-            name="price"
-            value={product.price}
+            name="new_price"
+            value={product.new_price}
             onChange={handleChange}
-            className="input"
+            className="input border border-gray-300"
           />
         </div>
 
@@ -158,7 +153,7 @@ function ProductForm() {
             name="discount"
             value={product.discount}
             onChange={handleChange}
-            className="input"
+            className="input border border-gray-300"
           />
         </div>
 
@@ -167,14 +162,14 @@ function ProductForm() {
           <label className="label">Stock *</label>
           <input
             type="number"
-            name="stock"
-            value={product.stock}
+            name="in_stock"
+            value={product.in_stock}
             onChange={handleChange}
-            className="input"
+            className="input border border-gray-300"
           />
         </div>
 
-        {/* Image URL */}
+        {/* Image */}
         <div className="md:col-span-2">
           <label className="label">Image URL</label>
           <input
@@ -182,15 +177,17 @@ function ProductForm() {
             name="image"
             value={product.image}
             onChange={handleChange}
-            className="input"
+            className="input border border-gray-300"
           />
 
           {product.image && (
-            <img
-              src={product.image}
-              alt="Preview"
-              className="mt-3 h-32 rounded border object-contain"
-            />
+            <div className="flex justify-center sm:justify-start">
+              <img
+                src={product.image}
+                alt="Preview"
+                className="mt-4 h-28 sm:h-32 rounded border object-contain"
+              />
+            </div>
           )}
         </div>
 
@@ -202,7 +199,7 @@ function ProductForm() {
             name="description"
             value={product.description}
             onChange={handleChange}
-            className="input"
+            className="input border border-gray-300"
           />
         </div>
 
@@ -220,11 +217,11 @@ function ProductForm() {
         </div>
 
         {/* Buttons */}
-        <div className="md:col-span-2 flex justify-end gap-3">
+        <div className="md:col-span-2 flex flex-col sm:flex-row sm:justify-end gap-3">
           <button
             type="button"
             onClick={() => navigate("/admin/products")}
-            className="px-5 py-2 border rounded-md"
+            className="w-full sm:w-auto px-5 py-2 border rounded-md"
           >
             Cancel
           </button>
@@ -232,7 +229,7 @@ function ProductForm() {
           <button
             type="submit"
             disabled={loading}
-            className="px-6 py-2 bg-pink-500 text-white rounded-md hover:bg-pink-600"
+            className="w-full sm:w-auto px-6 py-2 bg-pink-500 text-white rounded-md hover:bg-pink-600 transition"
           >
             {loading ? "Saving..." : isEdit ? "Update Product" : "Add Product"}
           </button>
