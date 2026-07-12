@@ -13,8 +13,10 @@ export default function Card() {
 
   useEffect(() => {
     api
-      .get("/product")
-      .then((res) => setProduct(res.data.slice(0, 15)))
+      .get("/products/")
+      .then((res) =>{ 
+        console.log(res.data);
+        setProduct(res.data.data)})
       .catch((err) => console.log(err.message));
   }, []);
 
@@ -202,7 +204,7 @@ export default function Card() {
               <div
                 key={item.id}
                 className="bg-white/90 backdrop-blur-lg border border-white/60 p-4 rounded-3xl shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 cursor-pointer group"
-                onClick={() => navigate(`/product/${item.id}`)}
+                onClick={() => navigate(`/products/${item.id}`)}
               >
                 <div className="relative overflow-hidden mb-4 rounded-2xl bg-linear-to-br from-pink-50 to-blue-50">
                   <img

@@ -25,10 +25,10 @@ const navigate = useNavigate();
 // AuthContext.js - Add proper admin login
 const loginAdmin = (adminData) => {
   setAdmin(adminData);
-  localStorage.setItem("admin", JSON.stringify(adminData));
+  sessionStorage.setItem("admin", JSON.stringify(adminData));
   // Clear regular user state if exists
   setUser(null);
-  localStorage.removeItem("user");
+  sessionStorage.removeItem("user");
 };
 
     
@@ -41,22 +41,54 @@ const loginAdmin = (adminData) => {
 
 
     //   --------------------Load user/admin from localStorage------------------------
-    useEffect(() => {
-        try {
-            const storedUser = localStorage.getItem('user')
-            const storedAdmin = localStorage.getItem('admin')
+    // useEffect(() => {
+    //     try {
+    //         const storedUser = sessionStorage.getItem('user')
+    //         const storedAdmin = sessionStorage.getItem('admin')
 
-            if (storedAdmin) setAdmin(JSON.parse(storedAdmin))
+    //         if (storedAdmin) setAdmin(JSON.parse(storedAdmin))
 
-            if (storedUser) setUser(JSON.parse(storedUser))
-            } catch (err){
+    //         if (storedUser) setUser(JSON.parse(storedUser))
+    //         } catch (err){
 
-            console.log("Failed to load." ,err)
+    //         console.log("Failed to load." ,err)
 
-            }finally{
-                setLoading(false)
-            }},[])
-        
+    //         }finally{
+    //             setLoading(false)
+    //         }},[])
+        useEffect(() => {
+             let mounted = true;
+
+            const loadUser = async () => {
+
+                try {
+
+                    const res = await api.get("/users/me/");
+
+                    if (mounted) {
+                       setUser(res.data.data);
+                    }
+
+                } catch (err) {
+                     if (mounted) {
+
+                        setUser(null);
+                    }
+
+                } finally {
+                    if (mounted) {
+                     setLoading(false);
+
+                }}
+
+    };
+
+    loadUser();
+     return () => {
+        mounted = false;
+    };
+
+}, []);
            
 
     // -------------------------------Auto-check if user is Blocked---------------------
@@ -66,7 +98,7 @@ const loginAdmin = (adminData) => {
 
         const checkBlockStatus = async () => {
             try {
-                const { data: latestUser } = await api.get(`/user/${user.id}`)
+                const { data: latestUser } = await api.get(`/user/me/`)
                 if (latestUser.isBlock) {
                  toast.error("Your account has been blocked. Please contact support.")
                    handleLogout()
@@ -83,7 +115,7 @@ const loginAdmin = (adminData) => {
 
     // ----------------------------Forced Logout-----------------
     // const handleForcedLogout = () => {
-    //     localStorage.removeItem("user")
+    //     sessionStorage.removeItem("user")
     //     setUser(null)
     //     // window.location.href = "/login"
     //     navigate("/login");
@@ -91,32 +123,18 @@ const loginAdmin = (adminData) => {
 
     // -----------------------LocalStorage sync-----------------
     useEffect(() => {
-        if (user && !user.isAdmin) localStorage.setItem("user", JSON.stringify(user))
+        if (user && !user.isAdmin) sessionStorage.setItem("user", JSON.stringify(user))
     }, [user])
     useEffect(() => {
-        if (admin && admin.isAdmin) localStorage.setItem("admin", JSON.stringify(admin))
+        if (admin && admin.isAdmin) sessionStorage.setItem("admin", JSON.stringify(admin))
     }, [admin])
 
     // ----------------Login and Merge Orders-------------
 
-    const loginUser = async (userdata) => {
-        try {
-            const { data: latestUser } = await api.get(`/user/${userdata.id}`)
-
-            const mergedUser = {
-                ...userdata,
-                orders: latestUser.orders || [],
-                cart: latestUser.cart || [],
-                wishlist: latestUser.wishlist || [],
-            }
-            setUser(mergedUser)
-            localStorage.setItem("user", JSON.stringify(mergedUser))
-        } catch (err) {
-            console.error("Login merge error:", err)
-            setUser(userdata)
-            localStorage.setItem("user", JSON.stringify(userdata))
-        }
-    }
+    const loginUser = (userData) => {
+       setUser(userData);
+        };
+    
 
    
 
@@ -125,14 +143,21 @@ const loginAdmin = (adminData) => {
 
 
     const handleLogout = async () => {
-        localStorage.removeItem("user");
-        localStorage.removeItem("admin");
-        setUser(null);
-        setAdmin(null);
-        closeModal();
-        toast.success("Logged out successfully");
-         navigate("/");
-    };
+    try {
+        await api.post("/users/logout/");
+    } catch (err) {
+        console.log(err);
+    }
+
+    setUser(null);
+    setAdmin(null);
+
+    closeModal();
+
+    toast.success("Logged out successfully");
+
+    navigate("/login");
+};
 
 
     // ------------------Confirm Delete & Add--------------
@@ -205,9 +230,9 @@ const loginAdmin = (adminData) => {
             // ✅ update DB
             await api.patch(`/user/${user.id}`, updatedUser);
 
-            // ✅ update context + localStorage
+            // ✅ update context + sessionStorage
             setUser(updatedUser);
-            localStorage.setItem("user", JSON.stringify(updatedUser));
+            sessionStorage.setItem("user", JSON.stringify(updatedUser));
 
             toast.success("Order placed successfully");
         } catch (err) {
@@ -217,7 +242,7 @@ const loginAdmin = (adminData) => {
     };
 
 
-    return (
+            return (
         <AuthContext.Provider
             value={{
                 user,

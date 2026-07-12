@@ -7,11 +7,11 @@ import AdminRoutes from './Admin/Routes/AdminRoutes'
 import AuthProvider from './Context/AuthContext'
 // import AuthProvider from './Context/AuthContext'
 createRoot(document.getElementById('root')).render(
-  <StrictMode>
+  // <StrictMode>
     <BrowserRouter>
     <AuthProvider>
      <App/>
      </AuthProvider>
     </BrowserRouter>
-  </StrictMode>,
+  // </StrictMode>,
 )
